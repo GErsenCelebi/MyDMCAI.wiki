@@ -1,15 +1,13 @@
-# 05. Pluggable Tenant Adapters — Hotel Sourcing, Accounting, FX & Storage
+# 05. Layer-3 Pluggable Adapters: Accounting, Hotel Sourcing, FX & Storage
 
-- **GitHub Epics:** [EPIC-M4 (`#15`)](https://github.com/GErsenCelebi/MyDMCAI/issues/15) (`#16–#19`) & [Story `#21`](https://github.com/GErsenCelebi/MyDMCAI/issues/21)
-- **Lead Teams:** `@NebukadnezzarTeam` & `@Enterprise-DAI`
+All external and statutory integrations implement clean C# interfaces resolved per tenant via `.NET 10` Keyed DI (`[dbo].[Platform_TenantStrategyBindings]`) and AES-256-GCM encrypted credentials (`[dbo].[Platform_TenantIntegrationSecrets]`):
 
----
-
-## 1. Zero Hard-Coupling Plugin Registry (`ITenantAdapterFactory`)
-
-| Adapter Interface | Available Tenant Plugins | Isolation & Security Invariant |
-| :--- | :--- | :--- |
-| **`IHotelSourcingAdapter`** | • `MasterDataContractAdapter` (`0` external calls)<br>• `DataForSeoHotelAdapter` (`24h` cached Google Hotels)<br>• `SerpApiGoogleHotelsAdapter`<br>• `RateHawkEtgV3Adapter` (Soft + safety-locked Hard-Booking) | Credentials stored in AES-256-GCM `[platform].[TenantIntegrationSecrets]` (`••••last4` masked). Cache keys partitioned by `TenantId`. |
-| **`IAccountingExportAdapter`** | • `GenericErpCsvXlsxAdapter` *(default)*<br>• `StormwarePohodaXmlAdapter` *(Czech §89 ZDPH, flag-isolated)*<br>• `XeroRestAdapter` *(UK/Global)*<br>• `DatevCsvAdapter` *(DACH)* · `LogoTigerXmlAdapter` *(TR)* | **0% POHODA coupling** in Cash-Flow or Treasury. Core emits neutral `AccountingJournalBatchDto`. |
-| **`IFxRateProviderAdapter`** | • `EcbEuroFxAdapter` · `CnbCzAdapter`<br>• `BoeUkAdapter` · `TcmbTrAdapter` | Normalizes daily FX snapshots relative to each tenant's configured `BaseCurrency`. |
-| **`ITenantStorageAdapter`** | • `LocalDiskTenantStorageAdapter`<br>• `GoogleDriveTenantAdapter`<br>• `S3CompatibleBlobTenantAdapter` *(S3 / R2 / Azure Blob)* | Strict chroot/prefix jail `MyDMCAI_Storage/{TenantSlug}/{Project}/{Tour}/` blocking `..` traversal. |
+1. **`IAccountingExportAdapter` (Zero Core POHODA Coupling):**
+   - Core Cash-Flow and Invoicing emit a neutral `AccountingJournalBatchDto`.
+   - Adapters: `GenericCsvJournalAdapter` (all tiers), `PohodaXmlAccountingAdapter` (enabled for `Uno DMC Czechia`), `XeroAccountingAdapter`, `DatevAccountingAdapter`, `LogoAccountingAdapter`.
+2. **`IHotelSourcingAdapter`:**
+   - Controlled per tenant & per quote: `MasterDataContractedAdapter` ("Existing Hotels Only"), `DataForSeoHotelAdapter` / `SerpApiHotelAdapter` (Soft-Booking budget & availability), and `RateHawkEtgV3Adapter` (Soft-Booking + separately gated Hard-Booking).
+3. **`IFxRateProviderAdapter`:**
+   - Daily automatic snapshots from `EcbFxAdapter`, `CnbCzFxAdapter` (UNO default), `BoeUkFxAdapter`, or `TcmbTrFxAdapter` + tenant configurable FX risk buffer %.
+4. **`ITenantStorageAdapter`:**
+   - Strictly path-jailed to `App_Data/Tenants/{TenantSlug}/` (`Path.GetFullPath` traversal firewall) with transparent read-only fallback to legacy `wwwroot/Storage/` for `Tenant #001 (Uno DMC)`.

@@ -1,12 +1,12 @@
-# 01. Platform Vision — Transforming `UnoERP` into `MyDMC.ai`
+# 01. Vision & Seamless `UNO_ERP` Invisible Cutover (`Tenant #001`)
 
-## 1. Executive Vision
-`UnoERP` proved out a comprehensive end-to-end operational, financial, and AI decision-intelligence suite for **Uno DMC Czechia** (5-tier DMC operations, Guide Mobile Excursion Portal, Multi-Currency Cash Flow & Treasury `R1–R8`, EU-Wide Soft-Booking Matrix with `DataForSEO` / `Master Data`, and offline Ollama Vision `qwen2.5vl:7b` AI Daily Plan Manager).
+## Strategic Vision
+**MyDMC.ai** transforms the single-company `UnoERP` application into a commercial multi-tenant B2B DMC platform capable of hosting `Uno DMC Czechia` alongside dozens of independent DMCs (Nordic/UK, Iberia, Alpine, Mediterranean, MICE) from **one MonsterASP single-site deployment** and **one shared MSSQL database**.
 
-**MyDMC.ai** elevates that battle-tested engine into a **multi-tenant B2B SaaS platform** where new DMC companies can be added at any time—each operating under its own **branding, domain, currency, accounting/hotel adapters, role matrix, and feature-flag matrix** without code forks or separate deployments.
+## The "Invisible Cutover" Guarantee for `Uno DMC Czechia` (`Tenant #001`)
+When `MyDMC.ai` replaces the single-tenant `UnoERP` binary on MonsterASP (`site84253` / `uno-dmc.cz`), **UNO operations continue without interruption or retraining**:
 
-## 2. Core Design Tenets
-1. **Zero Data Loss for `Uno DMC` (`Tenant #001`):** `Uno DMC` migrates seamlessly as Founding Tenant `#001` (`uno-dmc.mydmc.ai` / `uno-dmc.cz`) with 100% of its tours, financial ledgers, `R1–R8` cash-flow reports, and `575+` knowledge items intact.
-2. **Add a New DMC Company in `< 60 Seconds`:** Provisioning a second or twentieth DMC (`Nordic Trails DMC`, `Iberia Sun DMC`, `Anatolia Heritage DMC`) is a pure metadata + 1-click provisioning saga in the `SuperAdmin` Control Plane (`admin.mydmc.ai`).
-3. **Differential Capability Matrix per DMC:** Every DMC runs on the same binary release while unlocking a custom 2D matrix of features (`CashFlow P1` vs `P1–P4`, `MasterData Only` vs `DataForSEO` vs `RateHawk Hard-Booking`, `POHODA` vs `Xero` vs `Generic CSV`, `AI Itinerary` vs `Full FinOps AI`).
-4. **Triple-Lock Mathematical Isolation:** Cross-tenant access is impossible at the Edge (`MyDmc.Gateway` JWT `tid` check), Application (`EF Core HasQueryFilter` + `SaveChangesInterceptor`), Database (`MSSQL Row-Level Security`), Storage (`MyDMCAI_Storage/{TenantSlug}/`), and AI Vector Index (`[ai].[fn_AiTenantReadPredicate]`).
+1. **Primary Domain Auto-Resolution:** `TenantResolutionMiddleware` maps `uno-dmc.cz`, `www.uno-dmc.cz`, and `site84253.siteasp.net` directly to `TenantId = 1` (`Slug = "uno-dmc"`, `IsPrimaryDefault = 1`). Users do not type a tenant code or visit a different login URL.
+2. **100% Operational & Primary-Key Preservation:** Every existing row in `Projects`, `ProjectItineraries`, `Tours`, `TourDailyPlans`, `TourServices`, `Passengers`, `Invoices`, `InvoiceLines`, `TourFinancialLedgers`, `CashflowMilestones`, `PaymentPlanTemplates`, `TreasuryAccounts`, `Hotels`, `Guides`, `Drivers`, `TransportCompanies`, `Vendors`, `Users`, and `AuditLogs` retains its exact `Id` and receives `TenantId = 1`.
+3. **Zero-Downtime Legacy File Reader:** `ITenantStorageAdapter` writes new uploads to `App_Data/Tenants/uno-dmc/{Project}/{Tour}` while reading seamlessly from legacy `wwwroot/Storage/{Project}/{Tour}` whenever a historical voucher, invoice, or rooming manifest is opened.
+4. **`UnoClassicCompatibilityPreset.json` (`Published v1`):** Pre-seeds UNO's exact 6 Tour Statuses (`Draft`, `Proposal`, `Confirmed`, `In Progress`, `Completed`, `Cancelled`), Project Statuses, 10 Status Checkpoints, 11 Service Categories, `10%` Guide Excursion Commission rule, Central/EU Corridors, Executive & Gantt Dashboard KPIs, Stormware **POHODA XML** export flag, and `575+` UNO AI Knowledge Base vectors.

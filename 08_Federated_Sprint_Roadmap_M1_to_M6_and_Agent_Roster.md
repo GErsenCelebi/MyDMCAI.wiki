@@ -1,12 +1,14 @@
-# 08. Federated Sprint Roadmap (`Sprints M1–M6`) & Agent Ownership Matrix
+# 08. Master 8-Sprint Roadmap (`Sprints M1–M8` · `49` Issues · `297 SP`)
 
-- **Live Issues & Milestones (`#1`–`#30`, `190 SP` Total):** [GErsenCelebi/MyDMCAI Issues](https://github.com/GErsenCelebi/MyDMCAI/issues) · [Milestones](https://github.com/GErsenCelebi/MyDMCAI/milestones) · [Projects Board](https://github.com/GErsenCelebi/MyDMCAI/projects)
+Tracked live on [GitHub Issues (`#1–#49`)](https://github.com/GErsenCelebi/MyDMCAI/issues) and [GitHub Project V2 Board `#12`](https://github.com/users/GErsenCelebi/projects/12):
 
-| Sprint | Milestone & Epic | `[Backend]` Stories | `[Frontend]` Stories | `[QA]` Stories | Assigned Teams & Lead Agents |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Sprint M1**<br>`34 SP` | **M1:** Multi-Tenant Core & MSSQL RLS (`#1`) | `#2` Platform Schema & YARP (`8`)<br>`#3` Seed `Uno DMC` & RLS (`13`) | `#4` `MyDMC.ai` Shell & Bootstrap (`8`) | `#5` RLS Penetration & E2E (`5`) | **`@NebukadnezzarTeam`:** `DeliveryOrchestrator`, `TechLead`, `FSDeveloper`, `FrontendLeadDeveloper`, `QAManager`, `Test_Automation_Engineer` |
-| **Sprint M2**<br>`32 SP` | **M2:** Control Plane & 60s Onboarding (`#6`) | `#7` Provisioning Saga & Impersonation (`13`) | `#8` `SuperAdmin` Portal (`8`)<br>`#9` `TenantAdmin` Branding (`6`) | `#10` 60s DMC #2 Onboarding E2E (`5`) | **`@NebukadnezzarTeam`:** `ProductOwner`, `BusinessAnalyst`, `FSDeveloper`, `FrontendLeadDeveloper`, `FrontendDesigner`, `E2ETestManager` |
-| **Sprint M3**<br>`29 SP` | **M3:** 2D Capability Matrix & RBAC (`#11`) | `#12` 3-Layer Evaluator, Quotas & RBAC (`13`) | `#13` 2D Matrix Grid & Quota UI (`11`) | `#14` Differential 2-DMC Matrix E2E (`5`) | **`@NebukadnezzarTeam`:** `TechLead`, `ProductOwner`, `FSDeveloper`, `FrontendLeadDeveloper`, `QAManager`, `Test_Automation_Engineer` |
-| **Sprint M4**<br>`34 SP` | **M4:** Pluggable DMC Adapters (`#15`) | `#16` AES Vault & Jailed Storage (`8`)<br>`#17` Accounting (`POHODA`/`Xero`/`CSV`) & FX (`13`) | `#18` Connector Marketplace UI (`8`) | `#19` Path-Jail & Multi-Adapter E2E (`5`) | **`@NebukadnezzarTeam`:** `TechLead`, `BusinessAnalyst`, `FSDeveloper`, `FrontendLeadDeveloper`, `Test_Automation_Engineer` |
-| **Sprint M5**<br>`35 SP` | **M5:** Multi-Tenant AI, RAG & Hotel Sourcing (`#20`) | `#21` Per-Tenant Hotel Sourcing (`8`)<br>`#22` Dual-Scope `fp16` Vector RAG (`8`)<br>`#23` 4 AI Flags, Token FinOps & BYOK (`8`) | `#24` Tenant AI Control Center & FinOps Gauge (`6`) | `#25` 25-Case Adversarial AI Bleed & E2E (`5`) | **`@Enterprise-DAI`:** `Orchestrator`, `@ProductManager`, `@AIEngineer`, `RAG_Implementation_agent`, `Vector_index_tuning_agent`, `@TokenFinOpsEconomist`, `@AIOps`, `frontend-design`, `Data_story_Telling_Agent`<br>**`@NebukadnezzarTeam`:** `FSDeveloper`, `Test_Automation_Engineer` |
-| **Sprint M6**<br>`26 SP` | **M6:** SaaS Billing, CI/CD & Cutover (`#26`) | `#27` Billing Webhooks & GDPR Export (`8`)<br>`#28` Multi-Tenant CI/CD & IIS Deploy (`5`) | `#29` Billing & Portability Portal (`8`) | `#30` 3-DMC Parallel SaaS Certification (`5`) | **`@NebukadnezzarTeam`:** `DeliveryOrchestrator`, `ScrumMaster`, `TechLead`, `FSDeveloper`, `FrontendLeadDeveloper`, `QAManager`, `E2ETestManager`<br>**`@Enterprise-DAI`:** `@AIOps` |
+| Sprint | Milestone Goal | Issues | SP | Lead Teams |
+| :--- | :--- | :--- | :---: | :--- |
+| **Sprint M1** | MonsterASP Single-Host Core, 4-Ring Shared-MSSQL Isolation & UNO Invisible Cutover | `#1`–`#5`, `#31`, `#32` | **44 SP** | `@NebukadnezzarTeam` |
+| **Sprint M2** | SuperAdmin Control Plane, `<60s` DMC Onboarding & 3-Layer Anti-Coupling Hotfix Engine | `#6`–`#10`, `#33`, `#34` | **43 SP** | `@NebukadnezzarTeam` |
+| **Sprint M3** | 2D Tenant Capability Matrix, 3-Layer Feature-Flag Precedence, Quotas & RBAC | `#11`–`#14` | **29 SP** | `@NebukadnezzarTeam` |
+| **Sprint M4** | JSON Configuration-Driven Workflows: Itinerary, Service Maps & Dynamic Metadata | `#35`–`#40` | **33 SP** | `@NebukadnezzarTeam` |
+| **Sprint M5** | JSON E2E Business Process, Project/Tour Status State Machine, Transition Guards & Dashboards | `#41`–`#45` | **31 SP** | `@NebukadnezzarTeam` |
+| **Sprint M6** | Layer-3 Pluggable Adapters: Accounting (`POHODA`/`Xero`/`DATEV`/`CSV`), FX & Storage | `#15`–`#19` | **34 SP** | `@NebukadnezzarTeam` |
+| **Sprint M7** | `@Enterprise-DAI` Shared Platform AI Skills (`7` Skills), 6-Plane Data Split, Hydrator & Overlays | `#20`–`#25`, `#46`–`#49` | **57 SP** | `@Enterprise-DAI` & `@NebukadnezzarTeam` |
+| **Sprint M8** | SaaS Subscription Billing, GDPR `.zip` Portability, MonsterASP WebDeploy CI/CD & Live Cutover | `#26`–`#30` | **26 SP** | `@NebukadnezzarTeam` & `@Enterprise-DAI` |

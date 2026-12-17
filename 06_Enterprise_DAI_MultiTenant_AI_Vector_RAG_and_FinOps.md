@@ -1,22 +1,23 @@
-# 06. `@Enterprise-DAI` Zero-Leakage Multi-Tenant AI, `fp16` Vector RAG & Token FinOps
+# 06. `@Enterprise-DAI` Shared Platform AI Skills, 6-Plane Data Split & Live Overlays
 
-- **GitHub Epic:** [EPIC-M5 (`#20`)](https://github.com/GErsenCelebi/MyDMCAI/issues/20) (`#21`, `#22`, `#23`, `#24`, `#25`)
-- **Lead Team:** **`@Enterprise-DAI` (`@01-AI_team`)** (`Orchestrator`, `@ProductManager`, `@AIEngineer`, `@DataScientist`, `RAG_Implementation_agent`, `Vector_index_tuning_agent`, `@AIOps`, `@TokenFinOpsEconomist`, `frontend-design`, `Data_story_Telling_Agent`)
+## "Data Strictly Split, Skills Available to All Tenants"
+Every AI capability built in `UnoERP` is refactored into a **stateless `IPlatformAiSkill` C# handler** registered in `[dbo].[Ai_PlatformSkillRegistry]` and entitled per tenant in `[dbo].[Ai_TenantSkillBindings]`:
+1. `ItineraryCopilotSkill`
+2. `DynamicCorridorSolverSkill`
+3. `SoftBookingProjectorSkill`
+4. `AiDailyPlanManagerSkill`
+5. `CashFlowTreasuryCopilotSkill`
+6. `RouteGuideDocExtractorSkill`
+7. `WorkflowStatusAdvisorSkill`
 
----
+## 6 Strictly Partitioned Tenant Data Planes
+1. **Operational SQL:** 4-Ring `TenantId` firewall.
+2. **Portable `fp16` Vector RAG (`[dbo].[Ai_VectorIndex]`):** Standard `VARBINARY(1536)` (`768 × Half`) ranked in `< 8 ms` via `.NET 10` SIMD `TensorPrimitives.CosineSimilarity` over `VisibilityScope = 'PlatformShared' OR TenantId = @ActiveTenantId` (works on any MonsterASP shared MSSQL without SQL 2025 `VECTOR` preview or Qdrant).
+3. **Bounded `96 MB` IIS Cache:** `IMemoryCache` (`SizeLimit` enforced) keyed by `mydmc:t:{TenantId}:s:{Skill}:{SchemaHash}`.
+4. **Jailed Document Uploads:** `App_Data/Tenants/{TenantSlug}/Uploads/`.
+5. **Conversation & Excel Learning Memory:** Tenant-scoped `AiChatSessions`, `RoutePlanTemplates`, and `ExcelFieldTags`.
+6. **AES-256-GCM BYOK Vault & `@TokenFinOpsEconomist` Ledger:** `80%` soft alert and `100%` zero-downtime fallback to Tier-0 deterministic C# engines.
 
-## 1. Dual-Scope `fp16` SQL Vector Index (`[ai].[AiVectorIndex]`)
-- **Storage Efficiency:** `768-dim` multilingual vectors stored as IEEE-754 Half-Precision `fp16` (`VARBINARY(1536)` — `-50%` RAM & SQL I/O) scored via `.NET 10` SIMD `TensorPrimitives.CosineSimilarity` (`< 12 ms` per 10k vectors, zero external Docker container required on MonsterASP IIS).
-- **Two Visibility Scopes Enforced by MSSQL RLS (`[ai].[fn_AiTenantReadPredicate]`):**
-  1. **`PlatformShared` (`TenantId IS NULL`):** Read-only pan-European domain intelligence (`EuTourCorridorOntology.json` 22+ macro-regions / 350+ cities, `EC 561/2006` coach driving regulations, core MyDMC.ai SOPs) cached once across all tenants.
-  2. **`TenantPrivate` (`TenantId = @SessionTenantId`):** Strictly isolated per DMC—private hotel contracts, agency pricing rules, uploaded SOP manuals, custom `ExcelFieldTags`, and learned `RoutePlanTemplates` / `ConfirmedRouteTemplates`.
-
-## 2. 4 Modular Per-Tenant AI Flags & `@TokenFinOpsEconomist` Quota Governance
-1. **`AI_ItineraryCopilot`** — EU-wide route ideation, multi-region composition (e.g. *Nordic & UK*), and `3 × (3★ & 4★)` Soft-Booking Matrix.
-2. **`AI_RouteGuideVisionDailyPlans`** — Offline Ollama Vision (`qwen2.5vl:7b`) / Excel / PDF / DOCX Route-Guide ingestion & `TourDailyPlans` matcher (`0` `TourServices` mutations).
-3. **`AI_CashFlowFinOpsCopilot`** — 4-language (`EN/TR/CS/DE`) SQL-grounded Treasury & Forecast Q&A + `R1–R8` `.xlsx` recommender with 5-role Payroll masking.
-4. **`AI_DynamicExcelSchemaMapper`** — Tenant-isolated self-learning Excel header & value taxonomy.
-
-### Graceful Zero-Downtime Quota Circuit Breaker (`ITenantLlmRouter`)
-- **`80%` Monthly Token/Vision Budget:** Amber FinOps alert surfaced to `TenantAdmin` in `/settings/ai-workspace` and `AIChatDrawer`.
-- **`100%` Budget Reached (without BYOK):** Automatically switches to **Tier-0 Deterministic C# Engines** (`EuTourCorridorSolver`, `DeterministicCashFlowNarrator`, `BM25+fp16 Local RAG`)—returning `HTTP 200` with **zero downtime** while Enterprise DMCs can connect **Tier-2 Encrypted BYOK** (`Azure OpenAI` / `Gemini` / `Anthropic`).
+## `TenantSchemaPromptHydrator` & `< 30s` Live Overlays (`[dbo].[Ai_TenantSkillOverlays]`)
+- **`TenantSchemaPromptHydrator`** compiles the active tenant's JSON Workflows, Status Transition Guards, Service Maps, and KPIs into `TenantSemanticBindings` (for deterministic SQL tools) and a `< 260-token` YAML context block (zero hardcoded UNO status or service category IDs).
+- **`[dbo].[Ai_TenantSkillOverlays]`** lets admins apply tenant-specific terminology, room-mix defaults, guardrails, and few-shot hotfixes in `< 30 seconds` with 1-click version rollback and zero IIS recycle.

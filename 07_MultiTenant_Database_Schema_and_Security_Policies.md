@@ -1,28 +1,16 @@
-# 07. Multi-Tenant Database Schema (`[platform]`, `[dbo]`, `[ai]`, `[sec]`)
+# 07. Shared-MSSQL Database Schema & 4-Ring Security Policies
 
-```mermaid
-erDiagram
-    PLATFORM_TENANT ||--o{ PLATFORM_TENANT_DOMAIN : maps_hosts
-    PLATFORM_SUBSCRIPTION_PLAN ||--o{ PLATFORM_TENANT : governs_tier
-    PLATFORM_TENANT ||--o{ PLATFORM_TENANT_FEATURE_MATRIX : overrides_flags
-    PLATFORM_TENANT ||--|| PLATFORM_TENANT_QUOTA : enforces_limits
-    PLATFORM_TENANT ||--o{ PLATFORM_TENANT_ROLE_PERMISSION : custom_rbac
-    PLATFORM_TENANT ||--o{ PLATFORM_TENANT_INTEGRATION_SECRET : aes256_vault
+## MonsterASP-Portable Table Architecture (`[dbo].[Platform_*]` & `[dbo].[Ai_*]`)
+To guarantee smooth migrations on MonsterASP shared MSSQL logins without requiring `CREATE SCHEMA` privileges, all multi-tenant control-plane and AI registry tables reside in `[dbo]` with explicit prefixes:
+- `[dbo].[Platform_Tenants]` (`TenantId INT/GUID`, `Slug`, `DisplayName`, `BaseCurrency`, `SubscriptionPlanCode`, `IsPrimaryDefault`, `Status`)
+- `[dbo].[Platform_TenantDomains]` (`DomainHost` UNIQUE, `TenantId`, `IsPrimary`)
+- `[dbo].[Platform_TenantConfigurations]` (`TenantId`, `ConfigDomain`, `Version`, `Status`, `MergePatchJson`, `SchemaVersion`, `Checksum`, `PublishedBy`, `PublishedAtUtc`)
+- `[dbo].[Platform_TenantStrategyBindings]` (`TenantId`, `DomainInterface`, `StrategyKey`)
+- `[dbo].[Platform_SubscriptionPlans]`, `[dbo].[Platform_TenantFeatureMatrix]`, `[dbo].[Platform_TenantQuotas]`, `[dbo].[Platform_TenantRolePermissions]`
+- `[dbo].[Platform_TenantIntegrationSecrets]` (AES-256-GCM encrypted `CipherText`, `Nonce`, `Tag`, `KeyVersion`)
+- `[dbo].[TenantCatalogItems]` + `CustomFieldsJson NVARCHAR(MAX)` on core domain tables
+- `[dbo].[Ai_PlatformSkillRegistry]`, `[dbo].[Ai_TenantSkillBindings]`, `[dbo].[Ai_TenantSkillOverlays]`, `[dbo].[Ai_VectorIndex]`, `[dbo].[Ai_TenantUsageLedger]`
 
-    PLATFORM_TENANT ||--o{ DBO_PROJECT : owns_rls
-    DBO_PROJECT ||--o{ DBO_PROJECT_ITINERARY : softbooking_quotes
-    DBO_PROJECT ||--o{ DBO_TOUR : operates_departures
-    DBO_TOUR ||--o{ DBO_TOUR_DAILY_PLAN : parkur_schedule
-    DBO_TOUR ||--o{ DBO_TOUR_SERVICE : supplier_bookings
-    DBO_TOUR ||--|| DBO_TOUR_FINANCIAL_LEDGER : accrual_pnl
-    PLATFORM_TENANT ||--o{ DBO_TREASURY_ACCOUNT : bank_and_safe
-    PLATFORM_TENANT ||--o{ DBO_CASHFLOW_MILESTONE : ar_ap_forecast
-
-    PLATFORM_TENANT ||--o{ AI_KNOWLEDGE_ITEM : tenant_private_kb
-    AI_KNOWLEDGE_ITEM ||--o{ AI_VECTOR_INDEX : fp16_embeddings
-    PLATFORM_TENANT ||--o{ AI_TENANT_USAGE_LEDGER : token_finops
-```
-
-## Mandatory Composite Index & RLS Standard
-- All `[dbo].*` and `[ai].*` operational tables carry `TenantId UNIQUEIDENTIFIER NOT NULL` as the **leading key** of composite indexes (`(TenantId, Id)`, `(TenantId, TourCode)`, `(TenantId, ProjectCode)`) so SQL execution plans perform single-tenant index seeks with zero cross-tenant page scans.
-- `[sec].[TenantIsolationPolicy]` binds `FILTER` and `BLOCK` predicates to `CAST(SESSION_CONTEXT(N'TenantId') AS uniqueidentifier)`.
+## Composite Tenant Indexes
+All brownfield unique indexes are upgraded to tenant-scoped composite unique indexes:
+- `(TenantId, ProjectCode)`, `(TenantId, TourCode)`, `(TenantId, InvoiceNumber)`, `(TenantId, Key)` on `FeatureFlags`, and `(TenantId, UserEmail, MinuteBucketUtc)` on activity telemetry.
